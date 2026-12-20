@@ -233,6 +233,8 @@ module Wice
         @status.merge!(this_grid_params)
         @status.delete(:export) unless self.export_to_csv_enabled
       end
+      @status[:page] = Integer(@status[:page], exception: false) || 1
+      @status[:page] = 1 unless @status[:page].positive?
     end
 
     # declare_column(String, ActiveRecord, CustomFilterSpec, nil | string, nil | Boolean)
@@ -317,7 +319,7 @@ module Wice
 
       # conditions processed
 
-      if (!opts[:skip_ordering]) && ! @status[:order].blank?
+      if (!opts[:skip_ordering]) && valid_order?(@status[:order])
         custom_order = get_custom_order_reference
         if custom_order
           @ar_options[:order] = custom_order
@@ -350,6 +352,18 @@ module Wice
         end
 
       end
+    end
+
+    def valid_order?(order)
+      return false if order.blank?
+      column_name = complete_column_name(order)
+      default_order = @options[:order] && complete_column_name(@options[:order])
+
+      return true if column_name == default_order
+      return true if @options[:custom_order].key?(column_name)
+
+      column = @renderer && @renderer[column_name]
+      column && column.ordering != false
     end
 
     def add_references(relation) #:nodoc:

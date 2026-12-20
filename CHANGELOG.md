@@ -1,3 +1,8 @@
+## 7.4.0
+
+* Invalid, zero, and negative page parameters are normalized to page 1.
+* Grid ordering parameters are validated to reject invalid column references while preserving configured default and custom orders.
+
 ## 7.3.0
 
 * The old bug with the calendar that doubles the icons at return to a page and

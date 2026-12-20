@@ -37,4 +37,20 @@ describe 'On the page /custom_ordering with custom_ordering in controler with St
       end
     end
   end
+
+  context 'when the order parameter contains an unknown column' do
+    it 'ignores the invalid order and renders the grid' do
+      visit '/custom_ordering?grid%5Border%5D=Jw%3D%3D&grid%5Border_direction%5D=asc'
+
+      expect(page).to have_css('div#grid.wice-grid-container table.wice-grid')
+    end
+  end
+
+  context 'when the order parameter is numeric' do
+    it 'ignores the invalid order and renders the grid' do
+      visit '/custom_ordering?grid%5Border%5D=814240374&grid%5Border_direction%5D=asc'
+
+      expect(page).to have_css('div#grid.wice-grid-container table.wice-grid')
+    end
+  end
 end
